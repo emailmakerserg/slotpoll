@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SlotPoll — Group Meeting & Date Scheduling Polls</title>
+  <link rel="stylesheet" href="/kits.css">
+</head>
+<body data-kit="studio">
+  <header class="app-header">
+    <h1>SlotPoll</h1>
+    <span class="app-sub">Group Meeting & Date Scheduling Polls</span>
+  </header>
+  <div id="panel-polls" class="panel"></div>
+  <script src="/kits.js"></script>
+  <script src="/skins.js"></script>
+  <script src="/mirror.js"></script>
+  <script>
+    (async function bootUi() {
+      const res = await fetch('/api/doors').then(r => r.json());
+      const doors = Object.fromEntries((res.doors || []).map(d => [d.name, d]));
+      window.MirrorKit.mountMirror(document.getElementById('panel-polls'), {
+        namespace: 'polls',
+        doors,
+        skin: 'default',
+        skins: window.MirrorSkins,
+        kit: 'studio',
+        kits: window.MirrorKits,
+      });
+    })();
+  </script>
+</body>
+</html>
